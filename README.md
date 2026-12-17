@@ -34,11 +34,11 @@ You need three things on your computer:
 Copy the repository to your computer (you only do this once):
 
 ```bash
-git clone <repository-url> prototyper
+git clone https://github.com/robsmithh/prototyper.git
 cd prototyper
 ```
 
-> **Note:** there is no shared repository yet — this tool is being tested locally first. Replace `<repository-url>` once it has been published.
+> **Want to push your prototypes back here?** Ask the repository owner to add your GitHub account as a collaborator. Without that you can still use the tool and commit locally — you just can't push.
 
 Then open the `prototyper` folder in Claude Code:
 
@@ -161,7 +161,7 @@ git switch main
 git pull
 ```
 
-**Getting a prototype into `main`:** when a prototype is ready to keep, open a *pull request* from its branch into `main` on the website where the repository is hosted, and ask someone to review it.
+**Getting a prototype into `main`:** when a prototype is ready to keep, open a *pull request* from its branch into `main` on [GitHub](https://github.com/robsmithh/prototyper/pulls), and ask someone to review it.
 
 ---
 
@@ -204,20 +204,26 @@ prototyper/
 | Claude doesn't recognise `/prototype` | Make sure Claude Code is opened in the `prototyper` folder — the one containing this README. |
 | I can't see someone's prototype | Run `git fetch`, then `/prototype-continue` — their prototype is on its own branch. |
 | The Word document won't generate | Run `python -m pip install python-docx`, then try again. If it says the file can't be written, close it in Word first. |
-| `git push` says there is no remote / "origin" | The repository hasn't been published yet. Your work is safe locally; push later. |
+| `git push` says "Permission denied" or "403" | Either you haven't been added as a collaborator yet, or git is signed in to a different GitHub account (for example a work one). Ask to be added; if you have been, see "Signed in as the wrong GitHub account" below. Your work is safe locally in the meantime. |
 | Strange git errors in a OneDrive folder | OneDrive syncing can interfere with git. If possible, keep the repository in a folder that OneDrive doesn't sync (e.g. `C:\dev\prototyper`). |
 
 ---
 
-## For maintainers: publishing the tool
+### Signed in as the wrong GitHub account
 
-When you're happy with local testing, create an empty repository on your git host, then:
+If you have more than one GitHub account on this computer, tell git which one to use for this repository by putting your GitHub username in the address (replace `your-username`):
 
 ```bash
-git remote add origin <repository-url>
-git push -u origin main
+git remote set-url origin https://your-username@github.com/robsmithh/prototyper.git
+git push
 ```
 
-Then update the `git clone` line in this README with the real URL.
+A browser window opens the first time: sign in with that account. Your other GitHub logins are left alone.
+
+---
+
+## For maintainers
+
+The tool lives at https://github.com/robsmithh/prototyper. To let someone push their prototypes, add them under **Settings → Collaborators** on GitHub.
 
 To change how the tool behaves, edit the Markdown files in `.claude/skills/`. See `CLAUDE.md` for details.
